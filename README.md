@@ -33,3 +33,42 @@ normalized = (arr - arr.min()) / (arr.max() - arr.min())
 
 print("Original:", arr)
 print("Normalized:", normalized)
+Code 4:
+import numpy as np
+
+arr = np.arange(32).reshape(2, 4, 4)
+part1, part2 = np.split(arr, 2, axis=0)
+
+print("Original shape:", arr.shape)
+print("Part 1:")
+print(part1)
+print("Part 2:")
+print(part2)
+Code 5:
+import numpy as np
+
+arr = np.array([10, 12, 11, 13, 12, 14, 100, 9, 11, 10], dtype=float)
+
+mean = np.mean(arr)
+std = np.std(arr)
+
+lower = mean - 2 * std
+upper = mean + 2 * std
+
+filtered = arr[(arr >= lower) & (arr <= upper)]
+
+print("Original array:", arr)
+print("Mean:", mean)
+print("Standard deviation:", std)
+print("Valid range:", lower, "to", upper)
+print("Array without outliers:", filtered)
+Code 6:
+import numpy as np
+
+arr = np.arange(1, 18)
+parts = np.array_split(arr, 4)
+
+print("Original array:", arr)
+
+for i, part in enumerate(parts, start=1):
+    print(f"Part {i}: {part}, Size: {part.size}")
